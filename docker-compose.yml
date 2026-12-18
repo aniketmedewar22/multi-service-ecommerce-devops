@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  product-service:
+    build: ./product-service
+    container_name: product-container
+    ports:
+      - "5001:5001"
+
+  booking-service:
+    build: ./booking-service
+    container_name: booking-container
+    ports:
+      - "5002:5002"
+
+  order-service:
+    build: ./order-service
+    container_name: order-container
+    ports:
+      - "5003:5003"
+
+  frontend:
+    build: ./frontend
+    container_name: frontend-container
+    ports:
+      - "3000:80"
+    depends_on:
+      - product-service
+      - booking-service
+      - order-service

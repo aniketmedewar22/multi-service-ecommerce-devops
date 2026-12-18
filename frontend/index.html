@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaMart | Dark Mode Store</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0b1120; color: #f8fafc; margin: 0; }
+        .navbar { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .brand { font-size: 24px; font-weight: 800; color: #818cf8; }
+        .nav-tabs { display: flex; gap: 8px; background: #1e293b; padding: 5px; border-radius: 10px; }
+        .nav-tab { border: none; background: transparent; color: #94a3b8; padding: 8px 14px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .nav-tab.active { background: #6366f1; color: #fff; }
+        .badges { display: flex; gap: 6px; }
+        .badge { font-size: 11px; padding: 4px 9px; border-radius: 20px; background: #1e293b; border: 1px solid #334155; color: #94a3b8; display: flex; align-items: center; gap: 5px; }
+        .dot { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; }
+        .dot.online { background: #10b981; }
+        .hero { background: linear-gradient(135deg, #1e1b4b, #0c4a6e); text-align: center; padding: 30px 20px; border-bottom: 1px solid #1e293b; }
+        .hero h1 { margin: 0 0 6px; font-size: 26px; }
+        .filters-bar { max-width: 1150px; margin: 15px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+        .filters-bar input, .filters-bar select { padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 13px; outline: none; }
+        .container { max-width: 1200px; margin: auto; padding: 20px; }
+        .sec-header { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 15px; }
+        .tag { font-size: 12px; background: #1e1b4b; color: #818cf8; border: 1px solid #3730a3; padding: 4px 10px; border-radius: 6px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+        .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+        .wish-btn { position: absolute; top: 10px; right: 10px; background: rgba(15,23,42,0.85); border: 1px solid #334155; color: #f8fafc; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+        .wish-btn.liked { color: #f43f5e; border-color: #f43f5e; }
+        .card-img { width: 100%; height: 165px; object-fit: cover; background: #1e293b; }
+        .card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+        .brand-tag { font-size: 11px; font-weight: 700; color: #a5b4fc; background: #1e1b4b; padding: 3px 8px; border-radius: 4px; width: fit-content; margin-bottom: 6px; }
+        .card h3 { margin: 0 0 6px; font-size: 15px; }
+        .delivery-est { font-size: 12px; color: #34d399; font-weight: 600; background: #064e3b; padding: 4px 8px; border-radius: 6px; margin: 6px 0; width: fit-content; }
+        .bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1f2937; padding-top: 10px; margin-top: auto; }
+        .price { font-size: 17px; font-weight: 700; }
+        .btn { background: #6366f1; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+        .btn-blue { background: #0284c7; }
+        .track-card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+        .track-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1f2937; padding-bottom: 12px; margin-bottom: 14px; }
+        .track-steps { display: flex; justify-content: space-between; margin: 15px 0; font-size: 12px; color: #64748b; }
+        .step.done { color: #34d399; font-weight: 700; }
+        .loc-badge { background: #1e293b; border: 1px solid #334155; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: #38bdf8; display: inline-block; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 1000; justify-content: center; align-items: center; }
+        .modal { background: #1e293b; border: 1px solid #334155; padding: 25px; border-radius: 12px; width: 90%; max-width: 420px; }
+        .modal input[type="text"] { width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box; }
+        .pay-option { display: block; border: 1px solid #334155; background: #0f172a; padding: 10px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 14px; }
+        #toast { visibility: hidden; background: #6366f1; color: #fff; padding: 12px 20px; border-radius: 8px; position: fixed; right: 20px; bottom: 20px; z-index: 2000; font-weight: 600; }
+        #toast.show { visibility: visible; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="brand">NexaMart</div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" id="btn-store">Store</button>
+            <button class="nav-tab" id="btn-wishlist">Wishlist (<span id="wish-count">0</span>)</button>
+            <button class="nav-tab" id="btn-orders">My Orders & Tracking (<span id="order-count">0</span>)</button>
+        </div>
+        <div class="badges">
+            <div class="badge"><span class="dot" id="dot-product"></span> Product</div>
+            <div class="badge"><span class="dot" id="dot-booking"></span> Booking</div>
+            <div class="badge"><span class="dot" id="dot-order"></span> Order</div>
+        </div>
+    </div>
+
+    <div id="tab-store">
+        <div class="hero">
+            <h1>Top Brands & Trusted Home Services</h1>
+            <p style="color:#cbd5e1; margin:0;">90 Branded Products with Real Photos & Live Shipment Tracking</p>
+            <div class="filters-bar">
+                <input type="text" id="search-input" placeholder="Search product or brand...">
+                <select id="category-filter">
+                    <option value="All">All 8 Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mobiles">Mobiles</option>
+                    <option value="Laptops">Laptops</option>
+                    <option value="Footwear">Footwear</option>
+                    <option value="Watches">Watches</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Sports">Sports</option>
+                </select>
+                <select id="brand-filter"><option value="All">All Brands</option></select>
+                <select id="delivery-filter">
+                    <option value="All">All Delivery Speeds</option>
+                    <option value="Same Day">Same Day Delivery Only</option>
+                    <option value="Tomorrow">Tomorrow Delivery</option>
+                </select>
+                <select id="sort-filter">
+                    <option value="default">Sort: Featured</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="sec-header"><h2>Branded Products (<span id="prod-count">0</span>)</h2><span class="tag">Product Service :5001</span></div>
+            <div class="grid" id="products-list"></div>
+
+            <div class="sec-header"><h2>On-Demand Home Services</h2><span class="tag">Booking Service :5002</span></div>
+            <div class="grid" id="services-list"></div>
+        </div>
+    </div>
+
+    <div id="tab-wishlist" class="container hidden">
+        <div class="sec-header"><h2>My Saved Wishlist</h2><span class="tag">Saved Items</span></div>
+        <div class="grid" id="wishlist-grid"><p style="color:#94a3b8;">Your wishlist is empty.</p></div>
+    </div>
+
+    <div id="tab-orders" class="container hidden">
+        <div class="sec-header"><h2>My Orders & Live Shipment Tracking</h2><span class="tag">Order Service :5003</span></div>
+        <div id="orders-tracker-list"><p style="color:#94a3b8;">No orders placed yet.</p></div>
+    </div>
+
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal">
+            <h3 style="margin-top:0;">Checkout & Delivery Details</h3>
+            <p id="modal-item-desc" style="color:#94a3b8; font-size:14px;"></p>
+            <input type="text" id="cust-address" value="MHADA Colony, Nanded, Maharashtra" placeholder="Enter Delivery Address">
+            <label class="pay-option"><input type="radio" name="pay_method" value="UPI (GPay / PhonePe)" checked> UPI (GPay / PhonePe)</label>
+            <label class="pay-option"><input type="radio" name="pay_method" value="Credit / Debit Card"> Credit / Debit Card</label>
+            <label class="pay-option"><input type="radio" name="pay_method" value="Cash on Delivery (COD)"> Cash on Delivery (COD)</label>
+            <div style="text-align:right; margin-top:15px;">
+                <button class="btn" style="background:#475569;" id="btn-cancel-modal">Cancel</button>
+                <button class="btn" id="btn-confirm-modal">Pay & Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="app.js?v=5"></script>
+</body>
+</html>
