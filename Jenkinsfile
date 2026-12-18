@@ -2,25 +2,23 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_USER = "tumche-dockerhub-username"
+        DOCKER_USER = "aniketmedewar22"
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
     stages {
         stage('1. Checkout Code') {
             steps {
-                git branch: 'main', url: 'https://github.com'
+                checkout scm
             }
         }
 
         stage('2. Build Docker Images') {
             steps {
-                script {
-                    sh "docker build -t ${DOCKER_USER}/nexamart-frontend:${IMAGE_TAG} ./frontend"
-                    sh "docker build -t ${DOCKER_USER}/nexamart-product:${IMAGE_TAG} ./product-service"
-                    sh "docker build -t ${DOCKER_USER}/nexamart-booking:${IMAGE_TAG} ./booking-service"
-                    sh "docker build -t ${DOCKER_USER}/nexamart-order:${IMAGE_TAG} ./order-service"
-                }
+                sh "docker build -t ${DOCKER_USER}/nexamart-frontend:${IMAGE_TAG} ./frontend"
+                sh "docker build -t ${DOCKER_USER}/nexamart-product:${IMAGE_TAG} ./product-service"
+                sh "docker build -t ${DOCKER_USER}/nexamart-booking:${IMAGE_TAG} ./booking-service"
+                sh "docker build -t ${DOCKER_USER}/nexamart-order:${IMAGE_TAG} ./order-service"
             }
         }
 
