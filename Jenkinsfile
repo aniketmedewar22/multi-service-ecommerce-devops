@@ -34,13 +34,13 @@ pipeline {
             }
         }
 
-        stage('4. Deploy Application') {
+                stage('4. Deploy Application') {
             steps {
-                sh "docker-compose down"
+                sh "docker rm -f product-container booking-container order-container frontend-container || true"
                 sh "docker-compose up -d --build"
             }
         }
-    }
+
 
     post {
         success {
